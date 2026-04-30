@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Mail, Sparkles, ChevronDown } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import Countdown from './components/Countdown';
 import Guestbook from './components/Guestbook';
 import YearInReview from './components/YearInReview';
@@ -122,6 +123,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }
