@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "GuestbookEntry": {
+      "title": "Guestbook Entry",
+      "description": "A message left by a visitor to the birthday site.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the visitor."
+        },
+        "relationship": {
+          "type": "string",
+          "description": "The visitor's relationship to Abdul Baasit."
+        },
+        "message": {
+          "type": "string",
+          "description": "The birthday message."
+        },
+        "vibe": {
+          "type": "string",
+          "description": "An emoji representing the vibe check."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the entry was created."
+        }
+      },
+      "required": ["name", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "guestbook": {
+      "schema": "GuestbookEntry",
+      "description": "Collection of visitor birthday messages."
+    }
+  }
+}

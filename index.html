@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Armando</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Diagnostic check for local developers using the wrong server
+      if (window.location.port === '5500') {
+        document.getElementById('root').innerHTML = `
+          <div style="background: #000; color: #fff; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: sans-serif; padding: 20px;">
+            <h1 style="color: #f97316; font-size: 2rem; margin-bottom: 20px;">⚠️ Wrong Server Detected</h1>
+            <p style="max-width: 600px; color: #ccc; line-height: 1.6;">
+              It looks like you are using <b>Live Server (Port 5500)</b>. This project uses <b>React & TypeScript</b>, which requires a proper build step to work.
+            </p>
+            <div style="background: #111; padding: 20px; border-radius: 12px; border: 1px solid #333; margin: 30px 0; text-align: left; font-family: monospace;">
+              <div style="color: #666; margin-bottom: 10px;"># Run these in your VS Code terminal:</div>
+              <div style="color: #4ade80;">npm install</div>
+              <div style="color: #4ade80;">npm run dev</div>
+            </div>
+            <p style="color: #666; font-size: 0.9rem;">
+              Then open the link provided in the terminal (usually http://localhost:3000)
+            </p>
+          </div>
+        `;
+        console.error("CRITICAL: You are using VS Code Live Server. Please use 'npm run dev' instead.");
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
